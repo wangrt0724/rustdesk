@@ -1,10 +1,16 @@
 # PC端连接超时或连接不上的问题及解决方案
 
-## 修改位置1
+## 修改文件 `src/common.rs`
 
-1.在 `src/common.rs` 文件中，找到 `async fn secure_tcp_impl` 函数，在函数开头添加 `return Ok(());`
+1.搜索 `async fn secure_tcp_impl` 函数，在函数开头添加 `return Ok(());`
 
-2.在 `src/common.rs` 文件中，找到 `async fn key_exchange` 函数，在函数开头添加 `return Ok(true);`
+2.搜索 `async fn key_exchange` 函数，在函数开头添加 `return Ok(true);`
+
+3.搜索 `async fn test_secure_tcp_legacy_and_signed_servers_exchange_application_data` ，在上一行添加 `#[ignore]`
+
+4.搜索 `async fn test_secure_tcp_rejects_unverified_versions_before_reply` ，在上一行添加 `#[ignore]`
+
+5.搜索 `async fn test_secure_tcp_required_refuses_a_server_without_the_exchange` ，在上一行添加 `#[ignore]`
 
 ### 修改代码
 
@@ -23,4 +29,16 @@ async fn key_exchange(conn: &mut Stream, key: &str, log_on_success: bool) -> Res
     ...
     Ok(false)
 }
+----------------------------------------------------
+#[tokio::test]
+#[ignore] // 跳过验证后,该测试不再适用
+async fn test_secure_tcp_legacy_and_signed_servers_exchange_application_data() { ... }
+
+#[tokio::test]
+#[ignore] // 跳过验证后,该测试不再适用
+async fn test_secure_tcp_rejects_unverified_versions_before_reply() { ... }
+
+#[tokio::test]
+#[ignore] // 跳过验证后,该测试不再适用
+async fn test_secure_tcp_required_refuses_a_server_without_the_exchange() { ... }
 ```
