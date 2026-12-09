@@ -12,18 +12,18 @@
 
 5.搜索 `async fn test_secure_tcp_required_refuses_a_server_without_the_exchange` ，在上一行添加 `#[ignore]`
 
-### 修改代码
+## 修改代码
 
 ```rust
 async fn secure_tcp_impl(conn: &mut Stream, key: &str, log_on_success: bool) -> ResultType<()> {
-    return Ok(());            // ← 直接返回,跳过下面所有逻辑
+    return Ok(()); // ← 直接返回,跳过下面所有逻辑
 
     if use_ws() { return Ok(()); }
     key_exchange(conn, key, log_on_success).await.map(|_| ())
 }
 
 async fn key_exchange(conn: &mut Stream, key: &str, log_on_success: bool) -> ResultType<bool> {
-    return Ok(true);          // ← 直接返回,跳过密钥交换
+    return Ok(true); // ← 直接返回,跳过密钥交换
 
     let rs_pk = get_rs_pk(key);
     ...
